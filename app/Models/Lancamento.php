@@ -69,13 +69,57 @@ class Lancamento extends Model
     {
         $dataInicio = sprintf('%04d-%02d-01', $ano, $mes);
         $dataFim = date('Y-m-t', strtotime($dataInicio));
-        
-        return $this->buscarPorPeriodo($dataInicio, $dataFim, $filtros);
+
+        $sql = "SELECT l.*, 
+                       c.nome AS conta_nome, c.cor AS conta_cor, c.icone AS conta_icone,
+                       cat.nome AS categoria_nome, cat.cor AS categoria_cor, cat.icone AS categoria_icone,
+                       cd.nome AS conta_destino_nome
+                FROM {$this->tabela} l
+                LEFT JOIN contas c ON l.conta_id = c.id
+                LEFT JOIN categorias cat ON l.categoria_id = cat.id
+                LEFT JOIN contas cd ON l.conta_destino_id = cd.id
+                WHERE l.data_lancamento >= :data_inicio
+                  AND l.data_lancamento <= :data_fim";
+        $parametros = [
+            'data_inicio' => $dataInicio,
+            'data_fim' => $dataFim
+        ];
+
+        if (!empty($filtros['tipo'])) {
+            $sql .= " AND l.tipo = :tipo";
+            $parametros['tipo'] = $filtros['tipo'];
+        }
+        if (!empty($filtros['conta_id'])) {
+            $sql .= " AND l.conta_id = :conta_id";
+            $parametros['conta_id'] = (int)$filtros['conta_id'];
+        }
+        if (!empty($filtros['categoria_id'])) {
+            $sql .= " AND l.categoria_id = :categoria_id";
+            $parametros['categoria_id'] = (int)$filtros['categoria_id'];
+        }
+
+        $sql .= " ORDER BY l.data_lancamento DESC, l.created_at DESC";
+
+        $stmt = $this->conexao->prepare($sql);
+        $stmt->execute($parametros);
+        return $stmt->fetchAll();
     }
 
     public function buscarUltimos(int $limite = 10): array
     {
-        return $this->buscarTodos([], 'data_lancamento DESC, created_at DESC', $limite);
+        $sql = "SELECT l.*, 
+                       c.nome AS conta_nome, c.cor AS conta_cor, c.icone AS conta_icone,
+                       cat.nome AS categoria_nome, cat.cor AS categoria_cor, cat.icone AS categoria_icone,
+                       cd.nome AS conta_destino_nome
+                FROM {$this->tabela} l
+                LEFT JOIN contas c ON l.conta_id = c.id
+                LEFT JOIN categorias cat ON l.categoria_id = cat.id
+                LEFT JOIN contas cd ON l.conta_destino_id = cd.id
+                ORDER BY l.data_lancamento DESC, l.created_at DESC
+                LIMIT " . (int)$limite;
+        $stmt = $this->conexao->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll();
     }
 
     public function obterTotalPorTipoPeriodo(string $tipo, string $dataInicio, string $dataFim, ?int $contaId = null): float

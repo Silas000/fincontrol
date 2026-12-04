@@ -2,7 +2,7 @@
 $rotaAtual = 'lancamentos';
 ob_start();
 ?>
-
+<meta charset="UTF-8">
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-journal-plus me-2 text-primary"></i>Lançamentos</h1>
@@ -63,7 +63,7 @@ ob_start();
         <form method="GET" action="/lancamentos" class="row g-3 align-items-end">
             <input type="hidden" name="mes" value="<?= $mes_atual ?>">
             <input type="hidden" name="ano" value="<?= $ano_atual ?>">
-            
+
             <div class="col-md-3">
                 <label for="mes" class="form-label">Mês</label>
                 <select class="form-select" id="mes" name="mes">
@@ -137,19 +137,19 @@ ob_start();
                     <tbody>
                         <?php foreach ($lancamentos as $lancamento): ?>
                             <?php
-                            $tipoClass = match($lancamento['tipo']) {
+                            $tipoClass = match ($lancamento['tipo']) {
                                 'receita' => 'success',
                                 'despesa' => 'danger',
                                 'transferencia' => 'info',
                                 default => 'secondary'
                             };
-                            $tipoIcon = match($lancamento['tipo']) {
+                            $tipoIcon = match ($lancamento['tipo']) {
                                 'receita' => 'bi-arrow-down-circle',
                                 'despesa' => 'bi-arrow-up-circle',
                                 'transferencia' => 'bi-arrow-left-right',
                                 default => 'bi-question-circle'
                             };
-                            $tipoLabel = match($lancamento['tipo']) {
+                            $tipoLabel = match ($lancamento['tipo']) {
                                 'receita' => 'Receita',
                                 'despesa' => 'Despesa',
                                 'transferencia' => 'Transferência',
@@ -174,7 +174,7 @@ ob_start();
                                         <span class="text-muted">-</span>
                                     <?php endif; ?>
                                 </td>
-                                <td><?= htmlspecialchars($lancamento['conta_nome']) ?></td>
+                                <td><?= htmlspecialchars($lancamento['conta_nome'] ?? 'Conta removida') ?></td>
                                 <td>
                                     <span class="badge bg-<?= $tipoClass ?>">
                                         <i class="bi <?= $tipoIcon ?> me-1"></i><?= $tipoLabel ?>

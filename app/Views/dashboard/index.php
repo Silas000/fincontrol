@@ -2,7 +2,7 @@
 $rotaAtual = 'dashboard';
 ob_start();
 ?>
-
+<meta charset="UTF-8">
 <div class="row mb-4">
     <div class="col-12">
         <h1 class="h3 mb-0"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h1>
@@ -153,7 +153,7 @@ ob_start();
                                                 <span class="text-muted">Transferência</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td><?= htmlspecialchars($lancamento['conta_nome']) ?></td>
+                                        <td><?= htmlspecialchars($lancamento['conta_nome'] ?? 'Conta removida') ?></td>
                                         <td class="text-end fw-semibold <?= $lancamento['tipo'] === 'receita' ? 'text-success' : ($lancamento['tipo'] === 'despesa' ? 'text-danger' : 'text-info') ?>">
                                             <?= $lancamento['tipo'] === 'receita' ? '+' : ($lancamento['tipo'] === 'despesa' ? '-' : '') ?>
                                             <?= $simbolo_moeda ?> <?= number_format($lancamento['valor'], 2, ',', '.') ?>
