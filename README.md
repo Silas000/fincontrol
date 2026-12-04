@@ -179,8 +179,6 @@ Get-ChildItem -Path app,config,public -Recurse -Filter *.php | ForEach-Object { 
 php -S localhost:8000 -t public
 ```
 
-Validações manuais recomendadas: login/logout, CRUD de contas/categorias, criar receita/despesa/transferência (confere saldo), atualizar meta, abrir relatórios.
-
 ## Segurança
 
 - PDO com prepared statements
