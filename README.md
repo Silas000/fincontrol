@@ -30,6 +30,29 @@ O FinControl é um painel pessoal (uso único do administrador) para controlar c
 - **Relatórios**: mensal, anual, por categoria e evolução patrimonial.
 - **Autenticação**: senha única do administrador (hash bcrypt), troca de senha, CSRF.
 
+## Capturas de tela
+
+### Login
+![Login](https://i.imgur.com/FcSDCPL.png)
+
+### Dashboard
+![Dashboard](https://i.imgur.com/004sugn.png)
+
+### Contas
+![Contas](https://i.imgur.com/i6Zzp0a.png)
+
+### Lançamentos
+![Lançamentos](https://i.imgur.com/d0d1KRK.png)
+
+### Categorias
+![Categorias](https://i.imgur.com/DvlCgun.png)
+
+### Metas
+![Metas](https://i.imgur.com/V8QeL5S.png)
+
+### Relatórios
+![Relatórios](https://i.imgur.com/UCoHkQt.png)
+
 ## Estrutura
 
 ```text
