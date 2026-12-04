@@ -1,9 +1,7 @@
 <?php
 $rotaAtual = 'relatorios';
-require_once __DIR__ . '/../layouts/app.php';
+ob_start();
 ?>
-
-<?php ob_start(); ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -131,7 +129,9 @@ require_once __DIR__ . '/../layouts/app.php';
                         $despesas = (float)$mes['despesas'];
                         $saldo = (float)$mes['saldo'];
                         $economia = $receitas > 0 ? ($saldo / $receitas) * 100 : 0;
-                        $labelMes = date('F/Y', strtotime($mes['mes'] . '-01'));
+                        $nomesMeses = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
+                        $partes = explode('-', $mes['mes']);
+                        $labelMes = ($nomesMeses[(int)$partes[1]] ?? $mes['mes']) . '/' . $partes[0];
                         ?>
                         <tr>
                             <td><?= $labelMes ?></td>
@@ -262,4 +262,6 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 ';
+?>
+require_once __DIR__ . '/../layouts/app.php';
 ?>

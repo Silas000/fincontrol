@@ -1,9 +1,7 @@
 <?php
 $rotaAtual = 'metas';
-require_once __DIR__ . '/../layouts/app.php';
+ob_start();
 ?>
-
-<?php ob_start(); ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -146,4 +144,6 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 ';
+?>
+require_once __DIR__ . '/../layouts/app.php';
 ?>

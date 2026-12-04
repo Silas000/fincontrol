@@ -40,9 +40,10 @@ class RelatorioController extends Controller
             ];
         }
 
+        $nomesMeses = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
         $meses = [];
         for ($i = 1; $i <= 12; $i++) {
-            $meses[$i] = \DateTime::createFromFormat('!m', (string)$i)->format('F');
+            $meses[$i] = $nomesMeses[$i];
         }
 
         $simboloMoeda = $configModel->obterSimboloMoeda();
@@ -121,9 +122,10 @@ class RelatorioController extends Controller
 
         $evolucaoPatrimonial = $lancamentoModel->obterEvolucaoPatrimonial(12);
         
+        $nomesMeses = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
         $meses = [];
         for ($i = 1; $i <= 12; $i++) {
-            $meses[$i] = \DateTime::createFromFormat('!m', (string)$i)->format('F');
+            $meses[$i] = $nomesMeses[$i];
         }
 
         $simboloMoeda = $configModel->obterSimboloMoeda();
@@ -157,9 +159,10 @@ class RelatorioController extends Controller
         $gastosPorCategoria = $lancamentoModel->obterGastosPorCategoria($ano, $mes, $tipo);
         $categorias = $categoriaModel->buscarPorTipo($tipo);
         
+        $nomesMeses = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
         $meses = [];
         for ($i = 1; $i <= 12; $i++) {
-            $meses[$i] = \DateTime::createFromFormat('!m', (string)$i)->format('F');
+            $meses[$i] = $nomesMeses[$i];
         }
 
         $simboloMoeda = $configModel->obterSimboloMoeda();

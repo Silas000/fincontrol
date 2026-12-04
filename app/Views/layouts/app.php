@@ -1,3 +1,8 @@
+<?php
+$mesesPtBr = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
+$mesAtualNome = $mesesPtBr[(int)date('n')] ?? date('F');
+$anoAtualCabecalho = date('Y');
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -60,14 +65,13 @@
                         <div class="btn-group">
                             <button class="btn btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border-color: #2F8A6A; color: #2F8A6A;">
                                 <i class="bi bi-calendar me-1"></i>
-                                <span id="mesAnoAtual"><?= date('F/Y') ?></span>
+                                <span id="mesAnoAtual"><?= htmlspecialchars($mesAtualNome . '/' . $anoAtualCabecalho) ?></span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><h6 class="dropdown-header">Mês de Referência</h6></li>
-                                <?php for ($m = 1; $m <= 12; $m++): ?>
-                                    <?php $data = \DateTime::createFromFormat('!m', (string)$m); ?>
-                                    <li><a class="dropdown-item" href="?mes=<?= $m ?>&ano=<?= date('Y') ?>"><?= $data->format('F') ?></a></li>
-                                <?php endfor; ?>
+                                <?php foreach ($mesesPtBr as $m => $nomeMes): ?>
+                                    <li><a class="dropdown-item" href="?mes=<?= $m ?>&ano=<?= $anoAtualCabecalho ?>"><?= $nomeMes ?></a></li>
+                                <?php endforeach; ?>
                             </ul>
                         </div>
                     </div>

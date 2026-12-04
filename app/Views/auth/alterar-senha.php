@@ -1,9 +1,7 @@
 <?php
 $rotaAtual = '';
-require_once __DIR__ . '/../layouts/app.php';
+ob_start();
 ?>
-
-<?php ob_start(); ?>
 
 <div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="col-md-6">
@@ -100,4 +98,6 @@ document.getElementById("formSenha").addEventListener("submit", function(e) {
 });
 </script>
 ';
+?>
+require_once __DIR__ . '/../layouts/app.php';
 ?>

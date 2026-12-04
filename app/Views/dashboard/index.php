@@ -1,9 +1,7 @@
 <?php
 $rotaAtual = 'dashboard';
-require_once __DIR__ . '/../layouts/app.php';
+ob_start();
 ?>
-
-<?php ob_start(); ?>
 
 <div class="row mb-4">
     <div class="col-12">
@@ -376,4 +374,5 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 ';
+require_once __DIR__ . '/../layouts/app.php';
 ?>
