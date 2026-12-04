@@ -6,27 +6,27 @@ class Router
 {
     private array $rotas = [];
 
-    public function get(string $uri, $acao): void
+    public function get(string $uri, mixed $acao): void
     {
         $this->adicionarRota('GET', $uri, $acao);
     }
 
-    public function post(string $uri, $acao): void
+    public function post(string $uri, mixed $acao): void
     {
         $this->adicionarRota('POST', $uri, $acao);
     }
 
-    public function put(string $uri, $acao): void
+    public function put(string $uri, mixed $acao): void
     {
         $this->adicionarRota('PUT', $uri, $acao);
     }
 
-    public function delete(string $uri, $acao): void
+    public function delete(string $uri, mixed $acao): void
     {
         $this->adicionarRota('DELETE', $uri, $acao);
     }
 
-    private function adicionarRota(string $metodo, string $uri, $acao): void
+    private function adicionarRota(string $metodo, string $uri, mixed $acao): void
     {
         $padrao = $this->converterParaRegex($uri);
         $this->rotas[] = [

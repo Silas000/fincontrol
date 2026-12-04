@@ -50,7 +50,7 @@ abstract class Controller
         return $this;
     }
 
-    protected function definirDado(string $chave, $valor): self
+    protected function definirDado(string $chave, mixed $valor): self
     {
         $this->dadosView[$chave] = $valor;
         return $this;
@@ -135,7 +135,7 @@ abstract class Controller
         Session::destruir();
     }
 
-    protected function validarRequisicao(array $regras, array $dados = null): array
+    protected function validarRequisicao(array $regras, ?array $dados = null): array
     {
         $dados = $dados ?? $this->requisicao->obterTodos();
         $erros = [];
@@ -207,12 +207,12 @@ abstract class Controller
         return false;
     }
 
-    protected function formatarValor(float|string $valor): string
+    protected function formatarValor(mixed $valor): string
     {
         return number_format((float)$valor, 2, ',', '.');
     }
 
-    protected function formatarData(string $data, string $formato = null): string
+    protected function formatarData(string $data, ?string $formato = null): string
     {
         $formato = $formato ?? ($_ENV['DATE_FORMAT'] ?? 'd/m/Y');
         try {
