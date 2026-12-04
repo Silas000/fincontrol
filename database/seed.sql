@@ -1,26 +1,13 @@
 USE fincontrol;
 
-INSERT INTO users (
-    nome,
-    email,
-    senha
-)
-VALUES (
-    'Administrador',
-    'admin@fincontrol.com',
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
-);
--- senha: 123456
+-- A senha padrão é: 123456
+-- O hash já está inserido na tabela configuracoes via database.sql
 
-INSERT INTO categories (user_id, nome, tipo)
-VALUES
-(1, 'Salário', 'receita'),
-(1, 'Freelance', 'receita'),
-(1, 'Investimentos', 'receita'),
+-- Dados de exemplo para demonstração (opcional)
+-- INSERT INTO lancamentos (descricao, valor, data_lancamento, tipo, conta_id, categoria_id) VALUES
+-- ('Salário Janeiro', 5000.00, '2025-01-05', 'receita', 2, 1),
+-- ('Supermercado', 350.00, '2025-01-10', 'despesa', 1, 5),
+-- ('Transporte público', 150.00, '2025-01-12', 'despesa', 1, 6);
 
-(1, 'Alimentação', 'despesa'),
-(1, 'Transporte', 'despesa'),
-(1, 'Moradia', 'despesa'),
-(1, 'Saúde', 'despesa'),
-(1, 'Educação', 'despesa'),
-(1, 'Lazer', 'despesa');
+-- INSERT INTO metas (nome, descricao, valor_alvo, valor_atual, data_inicio, data_fim, cor, icone) VALUES
+-- ('Reserva de Emergência', 'Reserva para 6 meses de despesas', 15000.00, 5000.00, '2025-01-01', '2025-12-31', '#198754', 'bi-shield-check');
