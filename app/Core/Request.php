@@ -30,7 +30,14 @@ class Request
 
     private function obterUriCompleta(): string
     {
-        return $this->servidor['REQUEST_URI'] ?? '/';
+        $uri = $this->servidor['REQUEST_URI'] ?? '/';
+        $basePath = $_ENV['APP_BASE_PATH'] ?? '';
+        
+        if ($basePath && str_starts_with($uri, $basePath)) {
+            $uri = substr($uri, strlen($basePath));
+        }
+        
+        return $uri ?: '/';
     }
 
     public function obterMetodo(): string

@@ -19,6 +19,7 @@ abstract class Controller
         $this->requisicao = $app->obterRequisicao();
         $this->resposta = $app->obterResposta();
         $this->sessao = $app->obterSessao();
+        $this->dadosView['basePath'] = $_ENV['APP_BASE_PATH'] ?? '';
     }
 
     protected function view(string $arquivo, array $dados = []): Response
@@ -224,5 +225,16 @@ abstract class Controller
     protected function obterSimboloMoeda(): string
     {
         return $_ENV['CURRENCY_SYMBOL'] ?? 'R$';
+    }
+
+    protected function url(string $caminho = ''): string
+    {
+        $basePath = $_ENV['APP_BASE_PATH'] ?? '';
+        return $basePath . '/' . ltrim($caminho, '/');
+    }
+
+    protected function asset(string $caminho): string
+    {
+        return $this->url($caminho);
     }
 }

@@ -6,9 +6,10 @@
     <title><?= $titulo ?? 'Login - FinControl' ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="<?= $basePath ?? '' ?>/css/app.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #2F8A6A 0%, #1F6B52 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -19,6 +20,18 @@
             border-radius: 1rem;
             box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
         }
+        .btn-primary {
+            background-color: #2F8A6A;
+            border-color: #2F8A6A;
+        }
+        .btn-primary:hover {
+            background-color: #1F6B52;
+            border-color: #1F6B52;
+        }
+        .input-group-text {
+            background-color: #F5F5F5;
+            border-color: #EAEAEA;
+        }
     </style>
 </head>
 <body>
@@ -28,7 +41,7 @@
                 <div class="card login-card">
                     <div class="card-body p-5">
                         <div class="text-center mb-4">
-                            <i class="bi bi-wallet2 text-primary" style="font-size: 3rem;"></i>
+                            <i class="bi bi-wallet2" style="font-size: 3rem; color: #2F8A6A;"></i>
                             <h3 class="mt-3 mb-0">FinControl</h3>
                             <p class="text-muted">Sistema de Gestão Financeira Pessoal</p>
                         </div>
@@ -40,7 +53,7 @@
                             </div>
                         <?php endif; ?>
 
-                        <form method="POST" action="/login">
+                        <form method="POST" action="<?= $basePath ?? '' ?>/login">
                             <input type="hidden" name="_token" value="<?= $csrf_token ?>">
                             
                             <div class="mb-3">

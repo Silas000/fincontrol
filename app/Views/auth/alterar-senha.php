@@ -10,7 +10,7 @@ require_once __DIR__ . '/../layouts/app.php';
         <div class="card border-0 shadow-sm">
             <div class="card-body p-5">
                 <div class="text-center mb-4">
-                    <i class="bi bi-key text-primary" style="font-size: 3rem;"></i>
+                    <i class="bi bi-key" style="font-size: 3rem; color: #2F8A6A;"></i>
                     <h3 class="mt-3 mb-0">Alterar Senha</h3>
                     <p class="text-muted">Digite sua senha atual e a nova senha</p>
                 </div>
@@ -22,7 +22,7 @@ require_once __DIR__ . '/../layouts/app.php';
                     </div>
                 <?php endif; ?>
 
-                <form method="POST" action="/alterar-senha" id="formSenha">
+                <form method="POST" action="<?= $basePath ?? '' ?>/alterar-senha" id="formSenha">
                     <input type="hidden" name="_token" value="<?= $csrf_token ?>">
 
                     <div class="mb-3">
@@ -57,7 +57,7 @@ require_once __DIR__ . '/../layouts/app.php';
                 </form>
 
                 <div class="text-center mt-4">
-                    <a href="/dashboard" class="btn btn-outline-secondary">
+                    <a href="<?= $basePath ?? '' ?>/dashboard" class="btn btn-outline-secondary">
                         <i class="bi bi-arrow-left me-1"></i>Voltar ao Dashboard
                     </a>
                 </div>

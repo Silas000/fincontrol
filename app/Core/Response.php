@@ -56,6 +56,10 @@ class Response
 
     public function redirecionar(string $url, int $status = 302): self
     {
+        $basePath = $_ENV['APP_BASE_PATH'] ?? '';
+        if ($basePath && !str_starts_with($url, 'http') && !str_starts_with($url, $basePath)) {
+            $url = $basePath . $url;
+        }
         $this->definirStatus($status);
         $this->definirHeader('Location', $url);
         $this->conteudo = "<html><head><meta http-equiv='refresh' content='0;url={$url}'></head><body>Redirecionando para <a href='{$url}'>{$url}</a></body></html>";
