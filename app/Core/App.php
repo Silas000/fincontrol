@@ -18,6 +18,7 @@ class App
 
     private function __construct()
     {
+        self::$instancia = $this;
         $this->roteador = new Router();
         $this->requisicao = new Request();
         $this->resposta = new Response();
