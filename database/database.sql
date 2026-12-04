@@ -67,7 +67,7 @@ CREATE TABLE metas (
 );
 
 INSERT INTO configuracoes (chave, valor, descricao) VALUES
-('senha_admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Senha do administrador (hash: 123456)'),
+('senha_admin', '$2y$12$vqcuCwcD777uemv5UeB0ne7A/6po/riGljMOQse3bEZlS90Tx4Lo2', 'Senha do administrador (hash: 123456)'),
 ('nome_sistema', 'FinControl', 'Nome do sistema'),
 ('moeda', 'BRL', 'Código da moeda'),
 ('simbolo_moeda', 'R$', 'Símbolo da moeda'),

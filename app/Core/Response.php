@@ -56,14 +56,37 @@ class Response
 
     public function redirecionar(string $url, int $status = 302): self
     {
-        $basePath = $_ENV['APP_BASE_PATH'] ?? '';
-        if ($basePath && !str_starts_with($url, 'http') && !str_starts_with($url, $basePath)) {
+        $basePath = $this->detectarBasePath();
+        if ($basePath !== '' && !str_starts_with($url, 'http') && !str_starts_with($url, $basePath)) {
             $url = $basePath . $url;
         }
         $this->definirStatus($status);
         $this->definirHeader('Location', $url);
         $this->conteudo = "<html><head><meta http-equiv='refresh' content='0;url={$url}'></head><body>Redirecionando para <a href='{$url}'>{$url}</a></body></html>";
         return $this;
+    }
+
+    private function detectarBasePath(): string
+    {
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+        $dir = str_replace('\\', '/', dirname($scriptName));
+        $dir = $dir === '/' ? '' : rtrim($dir, '/');
+
+        if ($dir !== '') {
+            return $dir;
+        }
+
+        $configurado = $_ENV['APP_BASE_PATH'] ?? '';
+        if ($configurado !== '') {
+            $configurado = '/' . trim($configurado, '/');
+        }
+
+        $uri = $_SERVER['REQUEST_URI'] ?? '/';
+        if ($configurado !== '' && str_starts_with($uri, $configurado)) {
+            return $configurado;
+        }
+
+        return '';
     }
 
     public function view(string $arquivoView, array $dados = []): self
@@ -98,7 +121,7 @@ class Response
         echo $this->conteudo;
     }
 
-    public function download(string $caminhoArquivo, string $nomeArquivo = null): self
+    public function download(string $caminhoArquivo, ?string $nomeArquivo = null): self
     {
         if (!file_exists($caminhoArquivo)) {
             throw new \Exception("Arquivo não encontrado: {$caminhoArquivo}");

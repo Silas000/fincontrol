@@ -78,40 +78,27 @@ class Lancamento extends Model
         return $this->buscarTodos([], 'data_lancamento DESC, created_at DESC', $limite);
     }
 
-    public function obterTotalPorTipoPeriodo(string $tipo, string $dataInicio, string $dataFim, int $contaId = null): float
+    public function obterTotalPorTipoPeriodo(string $tipo, string $dataInicio, string $dataFim, ?int $contaId = null): float
     {
-        $condicoes = [
+        $sql = "SELECT SUM(valor) as total FROM {$this->tabela} 
+                WHERE tipo = :tipo 
+                AND data_lancamento >= :data_inicio 
+                AND data_lancamento <= :data_fim";
+        $parametros = [
             'tipo' => $tipo,
-            'data_lancamento >=' => $dataInicio,
-            'data_lancamento <=' => $dataFim
+            'data_inicio' => $dataInicio,
+            'data_fim' => $dataFim
         ];
 
-        if ($contaId) {
-            $condicoes['conta_id'] = $contaId;
+        if ($contaId !== null) {
+            $sql .= " AND conta_id = :conta_id";
+            $parametros['conta_id'] = $contaId;
         }
 
-        $sql = "SELECT SUM(valor) as total FROM {$this->tabela} WHERE ";
-        $parametros = [];
-        $where = [];
-
-        foreach ($condicoes as $coluna => $valor) {
-            if (str_ends_with($coluna, '>=') || str_ends_with($coluna, '<=')) {
-                $campo = substr($coluna, 0, -2);
-                $operador = substr($coluna, -2);
-                $where[] = "{$campo} {$operador} :{$campo}_{$operador}";
-                $parametros["{$campo}_{$operador}"] = $valor;
-            } else {
-                $where[] = "{$coluna} = :{$coluna}";
-                $parametros[$coluna] = $valor;
-            }
-        }
-
-        $sql .= implode(' AND ', $where);
-        
         $stmt = $this->conexao->prepare($sql);
         $stmt->execute($parametros);
         $resultado = $stmt->fetch();
-        
+
         return (float)($resultado['total'] ?? 0);
     }
 

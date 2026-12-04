@@ -82,14 +82,24 @@ abstract class Model
 
         if (!empty($condicoes)) {
             $where = [];
+            $indice = 0;
             foreach ($condicoes as $coluna => $valor) {
+                $indice++;
                 if (is_array($valor)) {
                     [$operador, $val] = $valor;
-                    $where[] = "{$coluna} {$operador} :{$coluna}";
-                    $parametros[$coluna] = $val;
+                    $param = $this->normalizarParametro($coluna) . "_{$indice}";
+                    $where[] = "{$coluna} {$operador} :{$param}";
+                    $parametros[$param] = $val;
+                } elseif (preg_match('/^(.+?)\s*(>=|<=|!=|<>|>|<|LIKE)$/i', trim($coluna), $m)) {
+                    $campo = trim($m[1]);
+                    $operador = strtoupper($m[2]);
+                    $param = $this->normalizarParametro($campo) . "_{$indice}";
+                    $where[] = "{$campo} {$operador} :{$param}";
+                    $parametros[$param] = $valor;
                 } else {
-                    $where[] = "{$coluna} = :{$coluna}";
-                    $parametros[$coluna] = $valor;
+                    $param = $this->normalizarParametro($coluna) . "_{$indice}";
+                    $where[] = "{$coluna} = :{$param}";
+                    $parametros[$param] = $valor;
                 }
             }
             $sql .= " WHERE " . implode(' AND ', $where);
@@ -108,7 +118,7 @@ abstract class Model
 
         $stmt = $this->conexao->prepare($sql);
         $stmt->execute($parametros);
-        
+
         return $stmt->fetchAll();
     }
 
@@ -125,14 +135,24 @@ abstract class Model
 
         if (!empty($condicoes)) {
             $where = [];
+            $indice = 0;
             foreach ($condicoes as $coluna => $valor) {
+                $indice++;
                 if (is_array($valor)) {
                     [$operador, $val] = $valor;
-                    $where[] = "{$coluna} {$operador} :{$coluna}";
-                    $parametros[$coluna] = $val;
+                    $param = $this->normalizarParametro($coluna) . "_{$indice}";
+                    $where[] = "{$coluna} {$operador} :{$param}";
+                    $parametros[$param] = $val;
+                } elseif (preg_match('/^(.+?)\s*(>=|<=|!=|<>|>|<|LIKE)$/i', trim($coluna), $m)) {
+                    $campo = trim($m[1]);
+                    $operador = strtoupper($m[2]);
+                    $param = $this->normalizarParametro($campo) . "_{$indice}";
+                    $where[] = "{$campo} {$operador} :{$param}";
+                    $parametros[$param] = $valor;
                 } else {
-                    $where[] = "{$coluna} = :{$coluna}";
-                    $parametros[$coluna] = $valor;
+                    $param = $this->normalizarParametro($coluna) . "_{$indice}";
+                    $where[] = "{$coluna} = :{$param}";
+                    $parametros[$param] = $valor;
                 }
             }
             $sql .= " WHERE " . implode(' AND ', $where);
@@ -141,8 +161,15 @@ abstract class Model
         $stmt = $this->conexao->prepare($sql);
         $stmt->execute($parametros);
         $resultado = $stmt->fetch();
-        
+
         return (int)($resultado['total'] ?? 0);
+    }
+
+    private function normalizarParametro(string $nome): string
+    {
+        $nome = preg_replace('/[^a-zA-Z0-9_]/', '_', $nome);
+        $nome = trim($nome, '_');
+        return $nome !== '' ? $nome : 'p';
     }
 
     public function existe(array $condicoes): bool
@@ -194,7 +221,7 @@ abstract class Model
         return $this->dados;
     }
 
-    public function definirDado(string $chave, $valor): self
+    public function definirDado(string $chave, mixed $valor): self
     {
         $this->dados[$chave] = $valor;
         return $this;

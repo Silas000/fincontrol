@@ -31,13 +31,38 @@ class Request
     private function obterUriCompleta(): string
     {
         $uri = $this->servidor['REQUEST_URI'] ?? '/';
-        $basePath = $_ENV['APP_BASE_PATH'] ?? '';
-        
-        if ($basePath && str_starts_with($uri, $basePath)) {
+        $basePath = $this->detectarBasePath();
+
+        if ($basePath !== '' && str_starts_with($uri, $basePath)) {
             $uri = substr($uri, strlen($basePath));
         }
-        
+
         return $uri ?: '/';
+    }
+
+    private function detectarBasePath(): string
+    {
+        $scriptName = $this->servidor['SCRIPT_NAME'] ?? '';
+        $dir = str_replace('\\', '/', dirname($scriptName));
+        $dir = $dir === '/' ? '' : rtrim($dir, '/');
+
+        // Prioriza o diretório real do script (funciona em Apache e no servidor embutido)
+        if ($dir !== '') {
+            return $dir;
+        }
+
+        $configurado = $_ENV['APP_BASE_PATH'] ?? '';
+        if ($configurado !== '') {
+            $configurado = '/' . trim($configurado, '/');
+        }
+
+        // Fallback: usa configurado apenas se a URI atual começar com ele
+        $uri = $this->servidor['REQUEST_URI'] ?? '/';
+        if ($configurado !== '' && str_starts_with($uri, $configurado)) {
+            return $configurado;
+        }
+
+        return '';
     }
 
     public function obterMetodo(): string
@@ -50,7 +75,7 @@ class Request
         return $this->uri;
     }
 
-    public function obterGet(string $chave = null, $padrao = null)
+    public function obterGet(?string $chave = null, mixed $padrao = null): mixed
     {
         if ($chave === null) {
             return $this->dadosGet;
@@ -58,7 +83,7 @@ class Request
         return $this->dadosGet[$chave] ?? $padrao;
     }
 
-    public function obterPost(string $chave = null, $padrao = null)
+    public function obterPost(?string $chave = null, mixed $padrao = null): mixed
     {
         if ($chave === null) {
             return $this->dadosPost;
@@ -76,12 +101,12 @@ class Request
         return $this->arquivos[$chave] ?? null;
     }
 
-    public function obterCookie(string $chave, $padrao = null)
+    public function obterCookie(string $chave, mixed $padrao = null): mixed
     {
         return $this->cookies[$chave] ?? $padrao;
     }
 
-    public function obterHeader(string $header, $padrao = null)
+    public function obterHeader(string $header, mixed $padrao = null): mixed
     {
         $chave = 'HTTP_' . strtoupper(str_replace('-', '_', $header));
         return $this->servidor[$chave] ?? $padrao;

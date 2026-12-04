@@ -19,7 +19,30 @@ abstract class Controller
         $this->requisicao = $app->obterRequisicao();
         $this->resposta = $app->obterResposta();
         $this->sessao = $app->obterSessao();
-        $this->dadosView['basePath'] = $_ENV['APP_BASE_PATH'] ?? '';
+        $this->dadosView['basePath'] = $this->detectarBasePath();
+    }
+
+    private function detectarBasePath(): string
+    {
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+        $dir = str_replace('\\', '/', dirname($scriptName));
+        $dir = $dir === '/' ? '' : rtrim($dir, '/');
+
+        if ($dir !== '') {
+            return $dir;
+        }
+
+        $configurado = $_ENV['APP_BASE_PATH'] ?? '';
+        if ($configurado !== '') {
+            $configurado = '/' . trim($configurado, '/');
+        }
+
+        $uri = $_SERVER['REQUEST_URI'] ?? '/';
+        if ($configurado !== '' && str_starts_with($uri, $configurado)) {
+            return $configurado;
+        }
+
+        return '';
     }
 
     protected function view(string $arquivo, array $dados = []): Response

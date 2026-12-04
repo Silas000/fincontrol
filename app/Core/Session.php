@@ -14,7 +14,7 @@ class Session
 
         if (session_status() === PHP_SESSION_NONE) {
             $tempoVida = (int)($_ENV['SESSION_LIFETIME'] ?? 7200);
-            $caminho = $_ENV['SESSION_PATH'] ?? '/';
+            $caminho = self::detectarCaminhoSessao();
             $dominio = $_ENV['SESSION_DOMAIN'] ?? '';
             $seguro = (bool)($_ENV['SESSION_SECURE'] ?? false);
             $httponly = (bool)($_ENV['SESSION_HTTPONLY'] ?? true);
@@ -39,13 +39,33 @@ class Session
         }
     }
 
-    public static function obter(string $chave, $padrao = null)
+    private static function detectarCaminhoSessao(): string
+    {
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+        $dir = str_replace('\\', '/', dirname($scriptName));
+        $dir = $dir === '/' ? '' : rtrim($dir, '/');
+
+        if ($dir !== '') {
+            return $dir;
+        }
+
+        $configurado = $_ENV['SESSION_PATH'] ?? '/';
+        $configurado = $configurado !== '' ? '/' . trim($configurado, '/') : '/';
+        $uri = $_SERVER['REQUEST_URI'] ?? '/';
+        if ($configurado !== '/' && str_starts_with($uri, $configurado)) {
+            return $configurado;
+        }
+
+        return '/';
+    }
+
+    public static function obter(string $chave, mixed $padrao = null): mixed
     {
         self::iniciar();
         return $_SESSION[$chave] ?? $padrao;
     }
 
-    public static function definir(string $chave, $valor): void
+    public static function definir(string $chave, mixed $valor): void
     {
         self::iniciar();
         $_SESSION[$chave] = $valor;
@@ -88,13 +108,13 @@ class Session
         session_regenerate_id($deletarAntiga);
     }
 
-    public static function flash(string $chave, $valor = null)
+    public static function flash(string $chave, mixed $valor = null): mixed
     {
         self::iniciar();
         
         if ($valor !== null) {
             $_SESSION['_flash'][$chave] = $valor;
-            return;
+            return null;
         }
 
         $valor = $_SESSION['_flash'][$chave] ?? null;
