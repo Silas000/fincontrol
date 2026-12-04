@@ -20,6 +20,8 @@ abstract class Controller
         $this->resposta = $app->obterResposta();
         $this->sessao = $app->obterSessao();
         $this->dadosView['basePath'] = $this->detectarBasePath();
+        $this->dadosView['simbolo_moeda'] = $_ENV['CURRENCY_SYMBOL'] ?? 'R$';
+        $this->dadosView['nome_sistema'] = $_ENV['APP_NAME'] ?? 'FinControl';
     }
 
     private function detectarBasePath(): string
