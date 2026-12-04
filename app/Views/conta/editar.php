@@ -89,6 +89,5 @@ document.getElementById("formConta").addEventListener("submit", function(e) {
 });
 </script>
 ';
-?>
 require_once __DIR__ . '/../layouts/app.php';
 ?>

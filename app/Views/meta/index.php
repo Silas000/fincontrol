@@ -231,6 +231,5 @@ function atualizarProgresso(id, valorAlvo, simboloMoeda) {
 }
 </script>
 ';
-?>
 require_once __DIR__ . '/../layouts/app.php';
 ?>

@@ -242,6 +242,5 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 ';
-?>
 require_once __DIR__ . '/../layouts/app.php';
 ?>
