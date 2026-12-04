@@ -1,154 +1,177 @@
-# FinControl
+﻿# FinControl
 
-Sistema de Gestão Financeira Pessoal desenvolvido em PHP com arquitetura MVC.
+Sistema de gestão financeira pessoal desenvolvido em PHP com arquitetura MVC.
 
-## Características
+O FinControl é um painel pessoal (uso único do administrador) para controlar contas, lançamentos, categorias, metas e evolução patrimonial.
 
-- **Dashboard** financeiro com visão geral
-- **Contas** - Gerenciamento de carteiras, bancos, investimentos
-- **Categorias** - Classificação de receitas e despesas
-- **Lançamentos** - Receitas, despesas e transferências
-- **Metas Financeiras** - Acompanhamento de objetivos
-- **Relatórios** - Mensal, anual, por categoria e evolução patrimonial
-- **Autenticação** - Sistema de login com senha única
-
-## Stack Tecnológica
+## Stack
 
 ### Backend
 - PHP 8.5+
-- Composer (PSR-4 Autoload)
+- Composer (PSR-4)
 - Arquitetura MVC
-- PDO com Prepared Statements
+- PDO + Prepared Statements
 - MySQL 8+
 
 ### Frontend
-- Bootstrap 5.3+
+- Bootstrap 5.3
 - Bootstrap Icons
 - Chart.js
 - SweetAlert2
 - DataTables
 
-## Estrutura do Projeto
+## Funcionalidades
 
-```
+- **Dashboard**: saldo total, receitas/despesas/economia do mês, últimos lançamentos, gráficos e metas.
+- **Contas**: cadastro/edição/exclusão, tipos (carteira, conta corrente, poupança, investimento, cartão, outro), saldo inicial/atual.
+- **Categorias**: categorias de receita e despesa com cor/ícone.
+- **Lançamentos**: receitas, despesas e transferências (com atualização de saldo das contas).
+- **Metas financeiras**: valor alvo/atual, prazo, progresso percentual e status.
+- **Relatórios**: mensal, anual, por categoria e evolução patrimonial.
+- **Autenticação**: senha única do administrador (hash bcrypt), troca de senha, CSRF.
+
+## Estrutura
+
+```text
 fincontrol/
 ├── app/
 │   ├── Controllers/
+│   ├── Core/            # App, Router, Request, Response, Session, Controller, Model
 │   ├── Models/
 │   ├── Views/
-│   ├── Core/
 │   ├── Services/
 │   ├── Helpers/
 │   └── Middleware/
-├── config/
-├── public/
+├── config/              # database.php, routes.php
+├── database/            # database.sql, seed.sql
+├── public/              # index.php, .htaccess, css/, js/
 ├── storage/
-├── vendor/
-├── database/
 ├── .env
 ├── composer.json
 └── README.md
 ```
 
+## Requisitos
+
+- PHP 8.5+ (compatível com o código atual)
+- MySQL 8+
+- Composer
+- Apache (XAMPP) ou servidor embutido do PHP
+
 ## Instalação
 
-1. Clone o repositório
-2. Execute `composer install`
-3. Configure o arquivo `.env` com suas credenciais do banco
-4. Crie o banco de dados executando `database/database.sql`
-5. (Opcional) Execute `database/seed.sql` para dados de exemplo
-6. Configure o Apache/Nginx para apontar para a pasta `public/`
-7. Acesse `http://localhost/fincontrol/public`
+1. Clonar/copiar o projeto para `C:\xampp\htdocs\fincontrol` (ou equivalente).
+2. Instalar dependências:
+   ```bash
+   composer install
+   ```
+3. Criar o `.env` (baseado no exemplo):
+   ```bash
+   copy .env.example .env
+   ```
+4. Ajustar credenciais do banco no `.env`.
+5. Criar banco e tabelas:
+   ```bash
+   mysql -u root -p < database/database.sql
+   ```
+6. (Opcional) Popular com dados fictícios:
+   ```bash
+   mysql -u root -p fincontrol < database/seed.sql
+   ```
 
-## Configuração do Banco de Dados
+## Execução
 
-Edite o arquivo `.env`:
+### Opção A — Apache/XAMPP (recomendado)
+- Garanta `mod_rewrite` ativo e `AllowOverride All` para o `htdocs`.
+- Acesse: `http://localhost/fincontrol/public/`
+- O `public/.htaccess` já direciona as rotas para `index.php`.
+
+### Opção B — Servidor embutido do PHP
+```bash
+php -S localhost:8000 -t public
+```
+Acesse: `http://localhost:8000/`
+
+> O sistema detecta automaticamente o *base path* (funciona em subpasta no Apache e na raiz do servidor embutido).
+
+## Configuração (.env)
 
 ```env
+APP_NAME=FinControl
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost/fincontrol/public
+APP_BASE_PATH=/fincontrol/public
+
 DB_HOST=localhost
 DB_PORT=3306
 DB_DATABASE=fincontrol
 DB_USERNAME=root
 DB_PASSWORD=
+
+CURRENCY_SYMBOL=R$
+DATE_FORMAT=d/m/Y
 ```
 
-## Credenciais Padrão
+## Credenciais padrão
 
-- **Senha**: `123456`
-- Altere a senha no primeiro acesso em `/alterar-senha`
+- **Senha do administrador:** `123456`
+- Altere em: `/alterar-senha`
 
-## Funcionalidades
+## Banco de dados
 
-### Dashboard
-- Saldo total consolidado
-- Receitas, despesas e economia do mês
-- Últimos lançamentos
-- Gráficos de gastos por categoria
-- Metas financeiras com progresso
-- Evolução patrimonial (12 meses)
+Tabelas principais:
+- `configuracoes` (inclui hash da senha do admin)
+- `contas`
+- `categorias`
+- `lancamentos`
+- `metas`
 
-### Contas
-- Cadastro de múltiplas contas (carteira, conta corrente, poupança, investimento, cartão de crédito)
-- Saldo inicial e atual
-- Cores e ícones personalizáveis
-- Ativação/desativação
+O `database/seed.sql` inclui dados fictícios (contas, categorias, lançamentos e metas) para visualização do dashboard/relatórios.
 
-### Categorias
-- Categorias de receita e despesa
-- Cores e ícones personalizáveis
-- Ativação/desativação
+> Observação: o seed usa `INSERT` simples; executá-lo mais de uma vez duplica lançamentos/metas.
 
-### Lançamentos
-- Receitas, despesas e transferências
-- Vinculação a conta e categoria
-- Observações
-- Filtros por período, tipo, conta e categoria
-
-### Metas Financeiras
-- Criação de metas com valor alvo e prazo
-- Acompanhamento de progresso em tempo real
-- Status: em andamento, concluída, vencida
-- Progresso geral consolidado
-
-### Relatórios
-- **Mensal**: Resumo do mês, gráficos por categoria, evolução patrimonial
-- **Anual**: Comparativo mês a mês, top categorias
-- **Por Categoria**: Detalhamento com percentuais
-- **Evolução Patrimonial**: Gráfico de linha com receitas, despesas e saldo
-
-## Rotas Principais
+## Rotas principais
 
 | Rota | Descrição |
-|------|-----------|
-| `/login` | Página de login |
-| `/dashboard` | Dashboard principal |
-| `/contas` | Lista de contas |
-| `/contas/criar` | Nova conta |
-| `/lancamentos` | Lista de lançamentos |
-| `/lancamentos/criar` | Novo lançamento |
-| `/categorias` | Lista de categorias |
+|---|---|
+| `/login` | Login |
+| `/dashboard` | Dashboard |
+| `/contas` | Contas (listar/criar/editar/excluir) |
+| `/categorias` | Categorias |
+| `/lancamentos` | Lançamentos (receita/despesa/transferência) |
 | `/metas` | Metas financeiras |
 | `/relatorios` | Relatório mensal |
 | `/relatorios/anual` | Relatório anual |
 | `/relatorios/categoria` | Por categoria |
 | `/relatorios/evolucao` | Evolução patrimonial |
 
+## Verificação rápida (smoke test)
+
+```bash
+# sintaxe PHP
+Get-ChildItem -Path app,config,public -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+
+# servidor embutido
+php -S localhost:8000 -t public
+```
+
+Validações manuais recomendadas: login/logout, CRUD de contas/categorias, criar receita/despesa/transferência (confere saldo), atualizar meta, abrir relatórios.
+
 ## Segurança
 
-- Prepared Statements (PDO) - Prevenção de SQL Injection
-- CSRF Token em todos os formulários
-- Hash de senha com bcrypt
+- PDO com prepared statements
+- CSRF token nos formulários
+- Senha com `password_hash`/`password_verify` (bcrypt)
+- Sessão com cookie `HttpOnly` e `SameSite=Lax`
 - Validação de dados no backend
-- Sessões seguras
 
-## Convenções de Código
+## Convenções
 
-- Código em **português** (nomes de funções, variáveis, classes)
-- Padrão **MVC** rigoroso
-- **PSR-4** para autoload
-- **SOLID** quando aplicável
-- Commits seguindo **Conventional Commits**
+- Código em português (métodos, variáveis, classes de domínio)
+- MVC + PSR-4 (`App\` -> `app/`)
+- Sem tabela de usuários (sistema pessoal de uso único)
 
 ## Licença
 
-Este projeto é de uso pessoal.
+Uso pessoal.

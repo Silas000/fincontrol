@@ -3,6 +3,9 @@ $rotaAtual = 'metas';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-bullseye me-2 text-primary"></i>Metas Financeiras</h1>
@@ -51,30 +54,30 @@ ob_start();
 
 <!-- Progresso Geral -->
 <?php if ($resumo['total_metas'] > 0): ?>
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-transparent border-0">
-        <h5 class="mb-0">Progresso Geral</h5>
-    </div>
-    <div class="card-body">
-        <div class="row align-items-center">
-            <div class="col-md-8">
-                <div class="mb-2">
-                    <div class="d-flex justify-content-between">
-                        <span class="fw-medium">Total economizado vs. metas</span>
-                        <span><?= number_format($resumo['percentual_geral'], 1) ?>%</span>
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-transparent border-0">
+            <h5 class="mb-0">Progresso Geral</h5>
+        </div>
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-medium">Total economizado vs. metas</span>
+                            <span><?= number_format($resumo['percentual_geral'], 1) ?>%</span>
+                        </div>
+                        <div class="progress" style="height: 12px;">
+                            <div class="progress-bar bg-success" style="width: <?= min(100, $resumo['percentual_geral']) ?>%;" role="progressbar"></div>
+                        </div>
                     </div>
-                    <div class="progress" style="height: 12px;">
-                        <div class="progress-bar bg-success" style="width: <?= min(100, $resumo['percentual_geral']) ?>%;" role="progressbar"></div>
-                    </div>
+                    <small class="text-muted">
+                        <?= $simbolo_moeda ?> <?= number_format($resumo['valor_total_atual'], 2, ',', '.') ?> de
+                        <?= $simbolo_moeda ?> <?= number_format($resumo['valor_total_alvo'], 2, ',', '.') ?>
+                    </small>
                 </div>
-                <small class="text-muted">
-                    <?= $simbolo_moeda ?> <?= number_format($resumo['valor_total_atual'], 2, ',', '.') ?> de 
-                    <?= $simbolo_moeda ?> <?= number_format($resumo['valor_total_alvo'], 2, ',', '.') ?>
-                </small>
             </div>
         </div>
     </div>
-</div>
 <?php endif; ?>
 
 <!-- Lista de Metas -->
@@ -117,7 +120,7 @@ ob_start();
                                 </td>
                                 <td>
                                     <small>
-                                        <?= date('d/m/Y', strtotime($meta['data_inicio'])) ?> - 
+                                        <?= date('d/m/Y', strtotime($meta['data_inicio'])) ?> -
                                         <?= date('d/m/Y', strtotime($meta['data_fim'])) ?>
                                     </small>
                                 </td>

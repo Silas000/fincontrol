@@ -15,7 +15,7 @@ class Configuracao extends Model
         return $config['valor'] ?? $padrao;
     }
 
-    public function definirValor(string $chave, string $valor, string $descricao = null): bool
+    public function definirValor(string $chave, string $valor, ?string $descricao = null): bool
     {
         $existente = $this->buscarUm(['chave' => $chave]);
         

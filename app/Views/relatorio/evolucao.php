@@ -3,6 +3,9 @@ $rotaAtual = 'relatorios';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-graph-up me-2 text-primary"></i>Evolução Patrimonial</h1>
@@ -56,7 +59,7 @@ ob_start();
         $piorMes = null;
         $maiorSaldo = -INF;
         $menorSaldo = INF;
-        
+
         foreach ($evolucao_patrimonial as $mes) {
             $saldo = (float)$mes['saldo'];
             if ($saldo > $maiorSaldo) {
@@ -106,67 +109,67 @@ ob_start();
 
 <!-- Detalhes por Mês -->
 <?php if (!empty($evolucao_patrimonial)): ?>
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-transparent border-0">
-        <h5 class="mb-0">Detalhamento Mensal</h5>
-    </div>
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0" id="tabelaEvolucao">
-                <thead class="table-light">
-                    <tr>
-                        <th>Mês</th>
-                        <th class="text-end">Receitas</th>
-                        <th class="text-end">Despesas</th>
-                        <th class="text-end">Saldo</th>
-                        <th class="text-end">Economia %</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($evolucao_patrimonial as $mes): ?>
-                        <?php
-                        $receitas = (float)$mes['receitas'];
-                        $despesas = (float)$mes['despesas'];
-                        $saldo = (float)$mes['saldo'];
-                        $economia = $receitas > 0 ? ($saldo / $receitas) * 100 : 0;
-                        $nomesMeses = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
-                        $partes = explode('-', $mes['mes']);
-                        $labelMes = ($nomesMeses[(int)$partes[1]] ?? $mes['mes']) . '/' . $partes[0];
-                        ?>
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-transparent border-0">
+            <h5 class="mb-0">Detalhamento Mensal</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="tabelaEvolucao">
+                    <thead class="table-light">
                         <tr>
-                            <td><?= $labelMes ?></td>
-                            <td class="text-end text-success"><?= $simbolo_moeda ?> <?= number_format($receitas, 2, ',', '.') ?></td>
-                            <td class="text-end text-danger"><?= $simbolo_moeda ?> <?= number_format($despesas, 2, ',', '.') ?></td>
-                            <td class="text-end fw-semibold <?= $saldo >= 0 ? 'text-success' : 'text-danger' ?>">
-                                <?= $simbolo_moeda ?> <?= number_format($saldo, 2, ',', '.') ?>
+                            <th>Mês</th>
+                            <th class="text-end">Receitas</th>
+                            <th class="text-end">Despesas</th>
+                            <th class="text-end">Saldo</th>
+                            <th class="text-end">Economia %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($evolucao_patrimonial as $mes): ?>
+                            <?php
+                            $receitas = (float)$mes['receitas'];
+                            $despesas = (float)$mes['despesas'];
+                            $saldo = (float)$mes['saldo'];
+                            $economia = $receitas > 0 ? ($saldo / $receitas) * 100 : 0;
+                            $nomesMeses = [1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'];
+                            $partes = explode('-', $mes['mes']);
+                            $labelMes = ($nomesMeses[(int)$partes[1]] ?? $mes['mes']) . '/' . $partes[0];
+                            ?>
+                            <tr>
+                                <td><?= $labelMes ?></td>
+                                <td class="text-end text-success"><?= $simbolo_moeda ?> <?= number_format($receitas, 2, ',', '.') ?></td>
+                                <td class="text-end text-danger"><?= $simbolo_moeda ?> <?= number_format($despesas, 2, ',', '.') ?></td>
+                                <td class="text-end fw-semibold <?= $saldo >= 0 ? 'text-success' : 'text-danger' ?>">
+                                    <?= $simbolo_moeda ?> <?= number_format($saldo, 2, ',', '.') ?>
+                                </td>
+                                <td class="text-end <?= $economia >= 20 ? 'text-success' : ($economia >= 0 ? 'text-warning' : 'text-danger') ?>">
+                                    <?= number_format($economia, 1) ?>%
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        <tr class="table-light fw-bold">
+                            <td>Totais / Médias</td>
+                            <td class="text-end text-success"><?= $simbolo_moeda ?> <?= number_format($totalReceitas, 2, ',', '.') ?></td>
+                            <td class="text-end text-danger"><?= $simbolo_moeda ?> <?= number_format($totalDespesas, 2, ',', '.') ?></td>
+                            <td class="text-end <?= $saldoPeriodo >= 0 ? 'text-success' : 'text-danger' ?>">
+                                <?= $simbolo_moeda ?> <?= number_format($saldoPeriodo, 2, ',', '.') ?>
                             </td>
-                            <td class="text-end <?= $economia >= 20 ? 'text-success' : ($economia >= 0 ? 'text-warning' : 'text-danger') ?>">
-                                <?= number_format($economia, 1) ?>%
+                            <td class="text-end">
+                                <?= $totalReceitas > 0 ? number_format(($saldoPeriodo / $totalReceitas) * 100, 1) : 0 ?>%
                             </td>
                         </tr>
-                    <?php endforeach; ?>
-                    <tr class="table-light fw-bold">
-                        <td>Totais / Médias</td>
-                        <td class="text-end text-success"><?= $simbolo_moeda ?> <?= number_format($totalReceitas, 2, ',', '.') ?></td>
-                        <td class="text-end text-danger"><?= $simbolo_moeda ?> <?= number_format($totalDespesas, 2, ',', '.') ?></td>
-                        <td class="text-end <?= $saldoPeriodo >= 0 ? 'text-success' : 'text-danger' ?>">
-                            <?= $simbolo_moeda ?> <?= number_format($saldoPeriodo, 2, ',', '.') ?>
-                        </td>
-                        <td class="text-end">
-                            <?= $totalReceitas > 0 ? number_format(($saldoPeriodo / $totalReceitas) * 100, 1) : 0 ?>%
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
 <?php else: ?>
-<div class="text-center py-5">
-    <i class="bi bi-graph-up fs-1 text-muted"></i>
-    <p class="text-muted mt-2">Nenhum dado de evolução patrimonial encontrado</p>
-    <p class="text-muted">Cadastre lançamentos para ver a evolução</p>
-</div>
+    <div class="text-center py-5">
+        <i class="bi bi-graph-up fs-1 text-muted"></i>
+        <p class="text-muted mt-2">Nenhum dado de evolução patrimonial encontrado</p>
+        <p class="text-muted">Cadastre lançamentos para ver a evolução</p>
+    </div>
 <?php endif; ?>
 
 <?php

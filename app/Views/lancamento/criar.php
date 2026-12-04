@@ -3,6 +3,9 @@ $rotaAtual = 'lancamentos';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-plus-circle me-2 text-primary"></i>Novo Lançamento</h1>
@@ -25,10 +28,10 @@ ob_start();
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="tipo" id="tipo_receita" value="receita" <?= $tipo_padrao === 'receita' ? 'checked' : '' ?> autocomplete="off">
                             <label class="btn btn-outline-success" for="tipo_receita"><i class="bi bi-arrow-down-circle me-1"></i>Receita</label>
-                            
+
                             <input type="radio" class="btn-check" name="tipo" id="tipo_despesa" value="despesa" <?= $tipo_padrao === 'despesa' ? 'checked' : '' ?> autocomplete="off">
                             <label class="btn btn-outline-danger" for="tipo_despesa"><i class="bi bi-arrow-up-circle me-1"></i>Despesa</label>
-                            
+
                             <input type="radio" class="btn-check" name="tipo" id="tipo_transferencia" value="transferencia" <?= $tipo_padrao === 'transferencia' ? 'checked' : '' ?> autocomplete="off">
                             <label class="btn btn-outline-info" for="tipo_transferencia"><i class="bi bi-arrow-left-right me-1"></i>Transferência</label>
                         </div>

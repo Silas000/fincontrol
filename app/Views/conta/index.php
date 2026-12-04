@@ -3,6 +3,9 @@ $rotaAtual = 'contas';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-wallet me-2 text-primary"></i>Contas</h1>
@@ -88,7 +91,7 @@ ob_start();
                                         <a href="/contas/editar/<?= $conta['id'] ?>" class="btn btn-outline-primary" title="Editar">
                                             <i class="bi bi-pencil"></i>
                                         </a>
-                                        <button type="button" class="btn btn-outline-danger" onclick="confirmarExclusao('/contas/excluir/<?= $conta['id'] ?>', 'Tem certeza que deseja excluir a conta \"<?= htmlspecialchars($conta['nome'], ENT_QUOTES) ?>\"?')" title="Excluir">
+                                        <button type="button" class="btn btn-outline-danger" onclick="confirmarExclusao('/contas/excluir/<?= $conta['id'] ?>', 'Tem certeza que deseja excluir a conta \" <?= htmlspecialchars($conta['nome'], ENT_QUOTES) ?>\"?')" title="Excluir">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </div>

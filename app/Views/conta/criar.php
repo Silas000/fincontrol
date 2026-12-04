@@ -3,6 +3,9 @@ $rotaAtual = 'contas';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-plus-circle me-2 text-primary"></i>Nova Conta</h1>

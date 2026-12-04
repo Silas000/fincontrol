@@ -3,6 +3,9 @@ $rotaAtual = 'relatorios';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-tags me-2 text-primary"></i>Relatório por Categoria</h1>
@@ -68,7 +71,7 @@ ob_start();
             </div>
             <div class="card-body p-0">
                 <?php if (!empty($gastos_por_categoria)): ?>
-                    <?php 
+                    <?php
                     $total = array_sum(array_column($gastos_por_categoria, 'total'));
                     ?>
                     <div class="table-responsive">

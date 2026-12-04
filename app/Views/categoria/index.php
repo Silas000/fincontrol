@@ -3,6 +3,9 @@ $rotaAtual = 'categorias';
 ob_start();
 ?>
 
+<head>
+    <meta charset="UTF-8">
+</head>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-0"><i class="bi bi-tags me-2 text-primary"></i>Categorias</h1>
@@ -32,7 +35,7 @@ ob_start();
                                 </div>
                                 <div class="btn-group btn-group-sm">
                                     <a href="/categorias/editar/<?= $cat['id'] ?>" class="btn btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
-                                    <button type="button" class="btn btn-outline-danger" onclick="confirmarExclusao('/categorias/excluir/<?= $cat['id'] ?>', 'Excluir categoria \"<?= htmlspecialchars($cat['nome'], ENT_QUOTES) ?>\"?')" title="Excluir"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="btn btn-outline-danger" onclick="confirmarExclusao('/categorias/excluir/<?= $cat['id'] ?>', 'Excluir categoria \" <?= htmlspecialchars($cat['nome'], ENT_QUOTES) ?>\"?')" title="Excluir"><i class="bi bi-trash"></i></button>
                                 </div>
                             </li>
                         <?php endforeach; ?>
@@ -62,7 +65,7 @@ ob_start();
                                 </div>
                                 <div class="btn-group btn-group-sm">
                                     <a href="/categorias/editar/<?= $cat['id'] ?>" class="btn btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
-                                    <button type="button" class="btn btn-outline-danger" onclick="confirmarExclusao('/categorias/excluir/<?= $cat['id'] ?>', 'Excluir categoria \"<?= htmlspecialchars($cat['nome'], ENT_QUOTES) ?>\"?')" title="Excluir"><i class="bi bi-trash"></i></button>
+                                    <button type="button" class="btn btn-outline-danger" onclick="confirmarExclusao('/categorias/excluir/<?= $cat['id'] ?>', 'Excluir categoria \" <?= htmlspecialchars($cat['nome'], ENT_QUOTES) ?>\"?')" title="Excluir"><i class="bi bi-trash"></i></button>
                                 </div>
                             </li>
                         <?php endforeach; ?>
